@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Shreya ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,Arial}
+body{height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;background:linear-gradient(to bottom,#020111,#0b1f4d);color:#fff}
+.starbg{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:tw 2s infinite alternate}
+@keyframes tw{from{opacity:.2}to{opacity:1}}
+h1{font-size:42px} .sub{margin:10px 0 40px;color:#ddd}
+.star{font-size:90px;cursor:pointer;animation:glow 1.5s infinite alternate;z-index:2}
+.star:hover{transform:scale(1.1)}
+@keyframes glow{from{text-shadow:0 0 10px #fff}to{text-shadow:0 0 35px gold}}
+.popup{display:none;opacity:0;transition:.5s;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);width:90%;max-width:620px;padding:35px;border-radius:24px;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.25);box-shadow:0 0 30px rgba(255,255,255,.15);text-align:center;color:#fff;z-index:10}
+.popup h2{color:#ffd166;font-size:34px;margin-bottom:18px}
+.popup p{line-height:1.9;font-size:18px}
+button{margin-top:22px;padding:12px 28px;border:none;border-radius:30px;background:linear-gradient(45deg,#ff4d6d,#ff8fab);color:#fff;font-size:16px;cursor:pointer}
+button:hover{transform:scale(1.05)}
+.heart{position:fixed;color:#ff5d8f;font-size:22px;animation:float 3s linear forwards}
+@keyframes float{to{transform:translateY(-220px);opacity:0}}
+.conf{position:fixed;width:8px;height:8px;animation:fall 2.5s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+</style></head><body>
+<h1>Something Special Awaits</h1><div class="sub">Click the brightest star ⭐</div>
+<div class="star" onclick="showCard()">⭐</div>
+<div class="popup" id="pop">
+<h2>Happy Birthday, Shreya ❤️</h2>
+<p>Out of the billions of stars in the universe,<br>you will always be my favorite one.<br><br>
+Thank you for filling my life with happiness, laughter, and unforgettable memories.<br><br>
+I hope this birthday brings you endless smiles, success, good health, and everything you've been wishing for.<br><br>
+Never stop being the kind, caring, and amazing person that you are.<br><br>
+Happy Birthday once again, Shreya.<br><br>
+<b>With all my love,<br>Shreyan ❤️</b></p>
+<button onclick="closeCard()">Close ❤️</button></div>
+<script>
+for(let i=0;i<150;i++){let s=document.createElement('div');s.className='starbg';s.style.left=Math.random()*100+'vw';s.style.top=Math.random()*100+'vh';s.style.animationDelay=Math.random()*2+'s';document.body.appendChild(s);}
+function hearts(){for(let i=0;i<25;i++){let h=document.createElement('div');h.className='heart';h.innerHTML='❤';h.style.left=(10+Math.random()*80)+'vw';h.style.top='85vh';h.style.animationDelay=Math.random()+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),3000);}}
+function confetti(){const c=['#ff4d6d','#ffd166','#00e5ff','#7bff00','#fff'];for(let i=0;i<120;i++){let d=document.createElement('div');d.className='conf';d.style.background=c[Math.floor(Math.random()*c.length)];d.style.left=Math.random()*100+'vw';d.style.top='-10px';d.style.animationDelay=Math.random()+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3000);}}
+function showCard(){let p=document.getElementById('pop');p.style.display='block';setTimeout(()=>{p.style.opacity='1';p.style.transform='translate(-50%,-50%) scale(1)';},20);hearts();confetti();}
+function closeCard(){let p=document.getElementById('pop');p.style.opacity='0';p.style.transform='translate(-50%,-50%) scale(.8)';setTimeout(()=>p.style.display='none',500);}
+</script></body></html>
